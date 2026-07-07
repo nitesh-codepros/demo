@@ -33,21 +33,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx semantic-release
-
-      - name: Post-Release Cyclical Sync
-        run: |
-          # Configure Git Bot Identity
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-
-          git fetch origin
-
-          # Force sync the tracking vehicle branch
-          git checkout release
-          git reset --hard origin/main
-          git push origin release --force
-
-          # Force sync the pre-check validation environment
-          git checkout stage
-          git reset --hard origin/main
-          git push origin stage --force
